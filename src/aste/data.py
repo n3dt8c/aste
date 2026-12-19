@@ -61,3 +61,25 @@ GLOSSARY: dict[str, str] = {
     "prüfen": "Feststellen, ob etwas korrekt ist, durch Lesen oder Nachrechnen.",
     "testen": "Code ausführen, um Fehler zu finden.",
 }
+
+CORE_RULES: list[tuple[str, str]] = [
+    ("M1", "Ein Wort, eine Bedeutung."),
+    ("M2", "Ein Name für eine Sache."),
+    ("M3", "Maximal 20 Wörter pro Satz."),
+    ("M4", "Eine Anweisung pro Satz."),
+    ("M5", "Aktiv schreiben, Anweisungen im Imperativ."),
+    ("M6", "Kein Nominalstil: Verb statt Substantiv."),
+    ("M7", "Nichts auslassen, was zum Verstehen nötig ist."),
+    ("M8", "Ein Thema pro Absatz."),
+    ("M9", "Keine Floskeln und Füllwörter."),
+    ("M10", "Unsicherheit sagen, nicht erfinden."),
+]
+
+SKILL_PREFIX = """---
+name: aste
+description: Schreibt und prüft deutschen Text nach ASTE-100, dem kontrollierten Schreibstandard für KI-Agenten (abgeleitet aus ASD-STE100). Nutzen, wenn Text für Menschen klar, eindeutig und knapp sein soll, für Dokumentation, Agenten-Antworten oder wenn ein Text gegen die ASTE-Regeln geprüft werden soll.
+---
+
+# ASTE-100
+
+"""

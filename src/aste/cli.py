@@ -8,8 +8,9 @@ from pathlib import Path
 
 from aste import __version__
 from aste.checks import CHECKS, run_checks
-from aste.data import DEMO_TEXT, GLOSSARY
+from aste.data import DEMO_TEXT, GLOSSARY, SKILL_PREFIX
 from aste.lib.findings import format_json, format_text
+from aste.mode import install, render_mode_block
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -31,6 +32,10 @@ def _build_parser() -> argparse.ArgumentParser:
 
     p_glossary = sub.add_parser("glossary", help="Glossar anzeigen oder nachschlagen")
     p_glossary.add_argument("word", nargs="?", help="Ein Wort nachschlagen")
+
+    p_mode = sub.add_parser("mode", help="ASTE-Modus ausgeben oder installieren")
+    p_mode.add_argument("--install", action="store_true", help="In AGENTS.md schreiben")
+    p_mode.add_argument("--skill", action="store_true", help="Skill-Datei schreiben")
     return parser
 
 
@@ -113,4 +118,17 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_rules()
     if args.command == "glossary":
         return _cmd_glossary(args.word)
+    if args.command == "mode":
+        return _cmd_mode(args)
+    return 0
+
+
+def _cmd_mode(args: argparse.Namespace) -> int:
+    block = render_mode_block()
+    if args.skill:
+        install(Path("skills/aste/SKILL.md"), block, prefix=SKILL_PREFIX)
+    elif args.install:
+        install(Path("AGENTS.md"), block)
+    else:
+        print(block)
     return 0
