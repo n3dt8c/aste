@@ -7,8 +7,8 @@ import sys
 from pathlib import Path
 
 from aste import __version__
-from aste.checks import run_checks
-from aste.data import DEMO_TEXT
+from aste.checks import CHECKS, run_checks
+from aste.data import DEMO_TEXT, GLOSSARY
 from aste.lib.findings import format_json, format_text
 
 
@@ -23,6 +23,14 @@ def _build_parser() -> argparse.ArgumentParser:
     p_check = sub.add_parser("check", help="Text prüfen")
     p_check.add_argument("path", nargs="?", help="Datei oder - für stdin")
     p_check.add_argument("--json", action="store_true", help="JSON-Ausgabe")
+
+    p_score = sub.add_parser("score", help="Zusammenfassung: bestandene Prüfungen")
+    p_score.add_argument("path", nargs="?", help="Datei oder - für stdin")
+
+    sub.add_parser("rules", help="Alle Prüfungen auflisten")
+
+    p_glossary = sub.add_parser("glossary", help="Glossar anzeigen oder nachschlagen")
+    p_glossary.add_argument("word", nargs="?", help="Ein Wort nachschlagen")
     return parser
 
 
@@ -54,6 +62,40 @@ def _cmd_check(args: argparse.Namespace) -> int:
     return 1 if findings else 0
 
 
+def _cmd_score(args: argparse.Namespace) -> int:
+    source = _read_source(args.path)
+    if source is None:
+        return 2
+    _, text = source
+    findings = run_checks(text)
+    failing = {
+        check.rule_id for check in CHECKS if any(f.rule_id == check.rule_id for f in findings)
+    }
+    passed = len(CHECKS) - len(failing)
+    percent = round(passed / len(CHECKS) * 100)
+    print(f"{passed} von {len(CHECKS)} Prüfungen bestanden ({percent} %).")
+    return 0
+
+
+def _cmd_rules() -> int:
+    for check in CHECKS:
+        print(f"{check.rule_id:<6} {check.name}")
+    return 0
+
+
+def _cmd_glossary(word: str | None) -> int:
+    if word:
+        meaning = GLOSSARY.get(word)
+        if meaning is None:
+            print(f"Nicht im Glossar: {word}")
+            return 1
+        print(f"{word}: {meaning}")
+        return 0
+    for entry, meaning in GLOSSARY.items():
+        print(f"- {entry}: {meaning}")
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     try:
@@ -65,4 +107,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "check":
         return _cmd_check(args)
+    if args.command == "score":
+        return _cmd_score(args)
+    if args.command == "rules":
+        return _cmd_rules()
+    if args.command == "glossary":
+        return _cmd_glossary(args.word)
     return 0

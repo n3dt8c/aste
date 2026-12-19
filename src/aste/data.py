@@ -52,3 +52,12 @@ Das ist eigentlich ein sehr langer Satz, der absichtlich viele Wörter enthält,
 
 Die Durchführung der Prüfung erfolgt automatisch.
 """
+
+GLOSSARY: dict[str, str] = {
+    "ausführen": "Einen Befehl oder ein Programm starten.",
+    "erstellen": "Eine neue Datei oder ein neues Objekt anlegen.",
+    "ändern": "Den Inhalt einer Datei anpassen.",
+    "löschen": "Eine Datei oder Daten dauerhaft entfernen.",
+    "prüfen": "Feststellen, ob etwas korrekt ist, durch Lesen oder Nachrechnen.",
+    "testen": "Code ausführen, um Fehler zu finden.",
+}
