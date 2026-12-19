@@ -51,3 +51,10 @@ def test_check_json_output(tmp_path, capsys):
     main(["check", str(path), "--json"])
     data = json.loads(capsys.readouterr().out)
     assert data["findings"][0]["rule_id"] == "A8.1"
+
+
+def test_check_undecodable_file_exits_two(tmp_path, capsys):
+    path = tmp_path / "bad.md"
+    path.write_bytes(b"\xff\xfe\x00")
+    assert main(["check", str(path)]) == 2
+    assert "nicht lesbar" in capsys.readouterr().err

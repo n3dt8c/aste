@@ -48,13 +48,21 @@ def _read_source(path: str | None) -> tuple[str, str] | None:
         if not target.is_file():
             print(f"Fehler: Datei nicht gefunden: {path}", file=sys.stderr)
             return None
-        return path, target.read_text(encoding="utf-8")
+        try:
+            return path, target.read_text(encoding="utf-8")
+        except (OSError, UnicodeDecodeError):
+            print(f"Fehler: Datei nicht lesbar: {path}", file=sys.stderr)
+            return None
     if not sys.stdin.isatty():
         return "<stdin>", sys.stdin.read()
     demo = Path("aste-demo.md")
-    if not demo.exists():
-        demo.write_text(DEMO_TEXT, encoding="utf-8")
-    return str(demo), demo.read_text(encoding="utf-8")
+    try:
+        if not demo.exists():
+            demo.write_text(DEMO_TEXT, encoding="utf-8")
+        return str(demo), demo.read_text(encoding="utf-8")
+    except OSError:
+        print(f"Fehler: Demo-Datei nicht schreibbar: {demo}", file=sys.stderr)
+        return None
 
 
 def _cmd_check(args: argparse.Namespace) -> int:

@@ -3,12 +3,15 @@
 from __future__ import annotations
 
 import re
+import sys
 from pathlib import Path
 
 from aste.data import CORE_RULES
 
 BEGIN = "<!-- ASTE:BEGIN -->"
 END = "<!-- ASTE:END -->"
+
+_BLOCK = re.compile(rf"{re.escape(BEGIN)}.*?{re.escape(END)}", re.S)
 
 
 def render_mode_block() -> str:
@@ -21,6 +24,23 @@ def render_mode_block() -> str:
     )
 
 
+def _markers_intact(text: str) -> bool:
+    tokens = re.findall(rf"({re.escape(BEGIN)}|{re.escape(END)})", text)
+    if len(tokens) % 2:
+        return False
+    return all(token == (BEGIN if index % 2 == 0 else END) for index, token in enumerate(tokens))
+
+
+def _replace_blocks(old: str, marker: str) -> str:
+    """Ersetzt den ersten Block durch den neuen und entfernt weitere alte Blöcke."""
+    match = _BLOCK.search(old)
+    if not match:
+        return old
+    rest = _BLOCK.sub("", old[match.end():])
+    rest = re.sub(r"\n{3,}", "\n\n", rest)
+    return old[: match.start()] + marker + rest
+
+
 def install(path: Path, block: str, prefix: str = "") -> bool:
     """Schreibt den Block zwischen Markern. True, wenn die Datei sich geändert hat."""
     old = path.read_text(encoding="utf-8") if path.exists() else None
@@ -29,9 +49,14 @@ def install(path: Path, block: str, prefix: str = "") -> bool:
     if old is None:
         new = prefix + marker + "\n"
     else:
-        match = re.search(rf"{re.escape(BEGIN)}.*?{re.escape(END)}", old, re.S)
-        if match:
-            new = old[: match.start()] + marker + old[match.end() :]
+        if not _markers_intact(old):
+            print(
+                f"Fehler: unvollständige ASTE-Marker in {path}. Nichts geändert.",
+                file=sys.stderr,
+            )
+            return False
+        if _BLOCK.search(old):
+            new = _replace_blocks(old, marker)
         else:
             new = old.rstrip() + "\n\n" + marker + "\n"
 
