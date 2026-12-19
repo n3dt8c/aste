@@ -1,0 +1,44 @@
+{
+  "max_words": 20,
+  "fillers": [
+    "eigentlich",
+    "halt",
+    "quasi",
+    "sozusagen",
+    "irgendwie",
+    "gewissermaßen",
+    "wohl",
+    "eben",
+    "nun mal",
+    "natürlich",
+    "selbstverständlich",
+    "gerne",
+    "gern",
+    "großartig",
+    "toll",
+    "super",
+    "spannend",
+    "interessant"
+  ],
+  "vague_quantifiers": [
+    "einige",
+    "einiger",
+    "einigen",
+    "manche",
+    "mancher",
+    "viele",
+    "vieler",
+    "vielen",
+    "wenige",
+    "mehrere",
+    "zahlreiche",
+    "diverse",
+    "etliche"
+  ],
+  "synonyms": [
+    { "pattern": "\\bcheck(?:e|st|t|en|te|test|ten)\\b", "approved": "prüfen" },
+    { "pattern": "\\berzeug(?:e|st|t|en|te|test|ten)\\b", "approved": "erstellen" },
+    { "pattern": "\\banleg(?:e|st|t|en|te|test|ten)\\b", "approved": "erstellen" },
+    { "pattern": "\\bmodifizier(?:e|st|t|en|te|test|ten)\\b", "approved": "ändern" }
+  ]
+}

@@ -6,7 +6,7 @@ import re
 import sys
 from pathlib import Path
 
-from aste.data import CORE_RULES
+from aste.rules import load_rules
 
 BEGIN = "<!-- ASTE:BEGIN -->"
 END = "<!-- ASTE:END -->"
@@ -15,7 +15,8 @@ _BLOCK = re.compile(rf"{re.escape(BEGIN)}.*?{re.escape(END)}", re.S)
 
 
 def render_mode_block() -> str:
-    rules = "\n".join(f"{index}. {rule}" for index, (_, rule) in enumerate(CORE_RULES, start=1))
+    core_rules = load_rules().core_rules
+    rules = "\n".join(f"{index}. {rule}" for index, rule in enumerate(core_rules, start=1))
     return (
         "## ASTE-Modus (ASTE-100 Kern)\n\n"
         "Schreibe nach diesen 10 Regeln:\n\n"

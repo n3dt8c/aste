@@ -45,6 +45,9 @@ Die volle Version hat 53 übernommene Regeln aus ASD-STE100 und zehn KI-Regeln.
 Sie steht in [skills/aste/references/ASTE-100.md](skills/aste/references/ASTE-100.md).
 Der Skill liegt in [skills/aste/SKILL.md](skills/aste/SKILL.md).
 
+Die Regel-Daten liegen in `rules/`: `core.md`, `checks.json` und `glossary.json`.
+Ändern ohne Python.
+
 ## Entwickeln
 
 ```bash

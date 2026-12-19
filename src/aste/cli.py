@@ -8,9 +8,10 @@ from pathlib import Path
 
 from aste import __version__
 from aste.checks import CHECKS, run_checks
-from aste.data import DEMO_TEXT, GLOSSARY, SKILL_PREFIX
 from aste.lib.findings import format_json, format_text
 from aste.mode import install, render_mode_block
+from aste.rules import load_rules
+from aste.texts import DEMO_TEXT, SKILL_PREFIX
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -97,14 +98,15 @@ def _cmd_rules() -> int:
 
 
 def _cmd_glossary(word: str | None) -> int:
+    glossary = load_rules().glossary
     if word:
-        meaning = GLOSSARY.get(word)
+        meaning = glossary.get(word)
         if meaning is None:
             print(f"Nicht im Glossar: {word}")
             return 1
         print(f"{word}: {meaning}")
         return 0
-    for entry, meaning in GLOSSARY.items():
+    for entry, meaning in glossary.items():
         print(f"- {entry}: {meaning}")
     return 0
 

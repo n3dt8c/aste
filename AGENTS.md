@@ -21,7 +21,9 @@ uv run aste --version
 - `src/aste/lib/text.py` - Code entfernen, Sätze teilen, Wörter zählen, Positionen
 - `src/aste/lib/findings.py` - Befundmodell, Text- und JSON-Ausgabe
 - `src/aste/mode.py` - Kern-Block rendern und marker-basiert installieren
-- `src/aste/data.py` - Glossar, Füllwörter, Synonyme, Demo-Text, Kern-Regeln
+- `src/aste/rules.py` - Loader für `rules/` (Glossar, Füllwörter, Synonyme, Limits, Kern-Regeln)
+- `src/aste/texts.py` - feste Texte (Demo, Skill-Prefix)
+- `rules/` - die Regel-Daten: `core.md`, `checks.json`, `glossary.json`
 - `tests/` - pytest, eine Datei pro Modul
 - `skills/aste/` - `SKILL.md` und `references/ASTE-100.md`
 - `docs/superpowers/` - Design und Plan
