@@ -2,21 +2,21 @@
 
 ## 0.2.0 - 2026-12-20
 
-- Sprachprofile: `rules/de/` und `rules/en/`. Default ist `en`.
-- `--lang` und `ASTE_LANG` wählen das Profil.
-- Sprachspezifische Mechanik liegt in `checks.json`: Abkürzungen, Passiv, Nominalstil, Kontraktionen, Hilfsverben.
-- Meldungen liegen in `messages.json` pro Profil.
-- Demo-Text liegt in `demo.md` pro Profil.
-- Alle Regeln sind reine Daten. Der Code enthält nur Mechanismen.
+- Language profiles: `rules/de/` and `rules/en/`. Default is `en`.
+- `--lang` and `ASTE_LANG` select the profile.
+- Language mechanics live in `checks.json`: abbreviations, passive, nominal style, contractions, auxiliaries.
+- Messages, check names and the demo text live per profile.
+- All rules are data. The code holds mechanisms only.
+- README and CHANGELOG in English. German examples stay in code blocks.
 
 ## 0.1.0 - 2026-12-19
 
-- Erstes Gerüst: CLI mit `check`, `score`, `rules`, `glossary`, `mode`.
-- Neun mechanische Checks nach ASTE-100.
-- Skill und Kern-Regelsatz (10 Regeln).
-- Regel-Daten liegen in `rules/` (`core.md`, `checks.json`, `glossary.json`). Der Code enthält nur Mechanismen.
-- Fix: `mode --install` verweigert unvollständige Marker und verliert keine Inhalte.
-- Fix: Nicht-UTF-8-Dateien melden einen Fehler und Exit 2 statt Traceback.
-- README überarbeitet: Badges, Inhaltsverzeichnis, Abschnitte wie bei skyplug.
-- Der Satzlängen-Check ignoriert Markdown-Struktur (Badges, Link-Ziele, HTML, Überschriften).
-- Lizenz: AGPL-3.0.
+- First scaffold: CLI with `check`, `score`, `rules`, `glossary`, `mode`.
+- Nine mechanical checks per ASTE-100.
+- Skill and core rule set (10 rules).
+- Rule data in `rules/` instead of hardcoded Python.
+- Fix: `mode --install` refuses incomplete markers and loses no content.
+- Fix: non-UTF-8 files report an error and exit 2 instead of a traceback.
+- README reworked in skyplug style.
+- The sentence length check ignores Markdown structure.
+- License: AGPL-3.0.
