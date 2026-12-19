@@ -5,7 +5,17 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from aste.checks import aux_chains, contractions, nominal_style, passive, semicolon, sentence_length
+from aste.checks import (
+    aux_chains,
+    contractions,
+    filler_words,
+    glossary_synonyms,
+    nominal_style,
+    passive,
+    semicolon,
+    sentence_length,
+    vague_quantifiers,
+)
 from aste.lib.findings import Finding
 
 
@@ -25,6 +35,9 @@ CHECKS: list[Check] = [
     Check(nominal_style.RULE_ID, nominal_style.NAME, nominal_style.check),
     Check(passive.RULE_ID, passive.NAME, passive.check),
     Check(aux_chains.RULE_ID, aux_chains.NAME, aux_chains.check),
+    Check(filler_words.RULE_ID, filler_words.NAME, filler_words.check),
+    Check(vague_quantifiers.RULE_ID, vague_quantifiers.NAME, vague_quantifiers.check),
+    Check(glossary_synonyms.RULE_ID, glossary_synonyms.NAME, glossary_synonyms.check),
 ]
 
 
