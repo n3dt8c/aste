@@ -1,0 +1,30 @@
+{
+  "max_words": 20,
+  "abbreviations": ["e.g.", "i.e.", "etc.", "vs.", "Mr.", "Mrs.", "Ms.", "Dr.", "Prof.", "No.", "Fig.", "approx.", "max.", "min."],
+  "passive_auxiliaries": ["is", "are", "was", "were"],
+  "passive_participle": "\\w{5,}(?:ed|en)",
+  "nominal_suffixes": ["ization", "isation"],
+  "nominal_whitelist": [],
+  "contraction_pattern": "\\w+['’](?:t|s|re|ve|ll|d|m)\\b",
+  "aux1": "(?:is|are|was|were|has|have|had|will|would|can|could|must|should|may|might)",
+  "aux2": "(?:be|been|being|have|had|will|would|could|should|might)",
+  "vague_skip_before": ["how"],
+  "fillers": [
+    "actually",
+    "basically",
+    "just",
+    "really",
+    "quite",
+    "simply",
+    "obviously",
+    "of course",
+    "great",
+    "awesome",
+    "interesting"
+  ],
+  "vague_quantifiers": ["some", "many", "several", "few", "various", "numerous"],
+  "synonyms": [
+    { "pattern": "\\butiliz(?:e|es|ed|ing)\\b", "approved": "use" },
+    { "pattern": "\\bleverag(?:e|es|ed|ing)\\b", "approved": "use" }
+  ]
+}

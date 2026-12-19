@@ -1,0 +1,20 @@
+{
+  "clean": "Keine Befunde. Alle Prüfungen bestanden.",
+  "count_one": "1 Befund.",
+  "count_many": "{n} Befunde.",
+  "semicolon": "Semikolon vermeiden. Zwei Sätze schreiben.",
+  "sentence_length": "Satz zu lang: {n} Wörter (max. {max}).",
+  "contraction": "Kontraktion '{word}'. Ausschreiben.",
+  "nominal": "Nominalstil: '{word}'. Verb verwenden.",
+  "passive": "Mögliches Passiv. Aktiv schreiben.",
+  "aux_chain": "Hilfsverb-Kette. Einen einfachen Satz schreiben.",
+  "filler": "Füllwort '{word}'. Streichen.",
+  "vague": "Vage Menge: '{word}'. Zahl nennen.",
+  "synonym": "Synonym: '{word}' → '{approved}'.",
+  "file_not_found": "Fehler: Datei nicht gefunden: {path}",
+  "file_unreadable": "Fehler: Datei nicht lesbar: {path}",
+  "demo_unwritable": "Fehler: Demo-Datei nicht schreibbar: {path}",
+  "score": "{passed} von {total} Prüfungen bestanden ({percent} %).",
+  "glossary_unknown": "Nicht im Glossar: {word}",
+  "markers_broken": "Fehler: unvollständige ASTE-Marker in {path}. Nichts geändert."
+}

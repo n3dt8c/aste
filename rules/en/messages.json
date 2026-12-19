@@ -1,0 +1,20 @@
+{
+  "clean": "No findings. All checks passed.",
+  "count_one": "1 finding.",
+  "count_many": "{n} findings.",
+  "semicolon": "Avoid the semicolon. Write two sentences.",
+  "sentence_length": "Sentence too long: {n} words (max {max}).",
+  "contraction": "Contraction '{word}'. Write it out.",
+  "nominal": "Nominal style: '{word}'. Use a verb.",
+  "passive": "Possible passive voice. Write in active voice.",
+  "aux_chain": "Auxiliary chain. Write one simple sentence.",
+  "filler": "Filler word '{word}'. Delete it.",
+  "vague": "Vague quantity: '{word}'. Give a number.",
+  "synonym": "Synonym: '{word}' → '{approved}'.",
+  "file_not_found": "Error: file not found: {path}",
+  "file_unreadable": "Error: file not readable: {path}",
+  "demo_unwritable": "Error: demo file not writable: {path}",
+  "score": "{passed} of {total} checks passed ({percent} %).",
+  "glossary_unknown": "Not in glossary: {word}",
+  "markers_broken": "Error: incomplete ASTE markers in {path}. Nothing changed."
+}

@@ -13,7 +13,7 @@ def test_strip_code_blanks_inline_code():
 
 
 def test_split_sentences_handles_abbreviation():
-    sentences = split_sentences("Das ist z. B. ein Test. Noch ein Satz!")
+    sentences = split_sentences("Das ist z. B. ein Test. Noch ein Satz!", ["z. B."])
     assert [s.text for s in sentences] == ["Das ist z. B. ein Test.", "Noch ein Satz!"]
 
 

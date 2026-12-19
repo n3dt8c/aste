@@ -1,0 +1,9 @@
+{
+  "run": "Start a command or a program.",
+  "create": "Make a new file or object.",
+  "change": "Modify the content of a file.",
+  "delete": "Remove a file or data permanently.",
+  "check": "Find out whether something is correct, by reading or counting.",
+  "test": "Run code to find errors.",
+  "use": "Employ something for a purpose."
+}

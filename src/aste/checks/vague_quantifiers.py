@@ -13,18 +13,21 @@ NAME = "Vage Mengen"
 
 
 def check(text: str) -> list[Finding]:
-    vague = load_rules().vague_quantifiers
-    pattern = re.compile(r"\b(?:" + "|".join(re.escape(word) for word in vague) + r")\b", re.IGNORECASE)
+    rules = load_rules()
+    pattern = re.compile(
+        r"\b(?:" + "|".join(re.escape(word) for word in rules.vague_quantifiers) + r")\b",
+        re.IGNORECASE,
+    )
     clean = strip_code(text)
     findings = []
     for match in pattern.finditer(clean):
-        before = clean[max(0, match.start() - 4) : match.start()].lower()
-        if before.rstrip().endswith("wie"):
+        before = clean[max(0, match.start() - 6) : match.start()].lower()
+        if any(before.rstrip().endswith(prefix) for prefix in rules.vague_skip_before):
             continue
         line, column = line_col(clean, match.start())
         findings.append(
             Finding(
-                RULE_ID, f"Vage Menge: '{match.group(0)}'. Zahl nennen.", line, column, "hinweis"
+                RULE_ID, rules.messages["vague"].format(word=match.group(0)), line, column, "hinweis"
             )
         )
     return findings

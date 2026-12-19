@@ -17,3 +17,8 @@ def test_flags_gern():
 
 def test_ignores_code():
     assert check("`eigentlich` ist ein Wort.") == []
+
+
+def test_english_profile(monkeypatch):
+    monkeypatch.setenv("ASTE_LANG", "en")
+    assert len(check("This is actually clear.")) == 1

@@ -52,7 +52,7 @@ def install(path: Path, block: str, prefix: str = "") -> bool:
     else:
         if not _markers_intact(old):
             print(
-                f"Fehler: unvollständige ASTE-Marker in {path}. Nichts geändert.",
+                load_rules().messages["markers_broken"].format(path=path),
                 file=sys.stderr,
             )
             return False

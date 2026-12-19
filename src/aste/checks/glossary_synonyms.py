@@ -13,8 +13,10 @@ NAME = "Glossar-Synonyme"
 
 
 def check(text: str) -> list[Finding]:
-    synonyms = load_rules().synonyms
-    compiled = [(re.compile(pattern, re.IGNORECASE), approved) for pattern, approved in synonyms]
+    rules = load_rules()
+    compiled = [
+        (re.compile(pattern, re.IGNORECASE), approved) for pattern, approved in rules.synonyms
+    ]
     clean = strip_code(text)
     findings = []
     for pattern, approved in compiled:
@@ -23,7 +25,7 @@ def check(text: str) -> list[Finding]:
             findings.append(
                 Finding(
                     RULE_ID,
-                    f"Synonym: '{match.group(0)}' → '{approved}'.",
+                    rules.messages["synonym"].format(word=match.group(0), approved=approved),
                     line,
                     column,
                     "hinweis",

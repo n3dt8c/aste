@@ -11,17 +11,17 @@ NAME = "Satzlänge"
 
 
 def check(text: str) -> list[Finding]:
-    max_words = load_rules().max_words
+    rules = load_rules()
     clean = strip_markup(strip_code(text))
     findings = []
-    for sentence in split_sentences(clean):
+    for sentence in split_sentences(clean, rules.abbreviations):
         words = count_words(sentence.text)
-        if words > max_words:
+        if words > rules.max_words:
             column = line_col(clean, sentence.offset)[1]
             findings.append(
                 Finding(
                     RULE_ID,
-                    f"Satz zu lang: {words} Wörter (max. {max_words}).",
+                    rules.messages["sentence_length"].format(n=words, max=rules.max_words),
                     sentence.line,
                     column,
                     "hinweis",

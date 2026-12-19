@@ -1,4 +1,5 @@
-import json
+import shutil
+from pathlib import Path
 
 from aste.rules import load_rules
 
@@ -21,14 +22,28 @@ def test_loads_glossary():
     assert "prüfen" in rules.glossary
 
 
-def test_env_override(tmp_path, monkeypatch):
-    (tmp_path / "core.md").write_text("# Kern\n\n1. Nur ein Test.\n", encoding="utf-8")
-    (tmp_path / "checks.json").write_text(
-        json.dumps({"max_words": 5, "fillers": [], "vague_quantifiers": [], "synonyms": []}),
-        encoding="utf-8",
-    )
-    (tmp_path / "glossary.json").write_text("{}", encoding="utf-8")
-    monkeypatch.setenv("ASTE_RULES_DIR", str(tmp_path))
+def test_loads_messages_and_demo():
     rules = load_rules()
-    assert rules.max_words == 5
-    assert rules.core_rules == ["Nur ein Test."]
+    assert "Befund" in rules.messages["count_one"]
+    assert "ASTE-Demo" in rules.demo
+
+
+def test_default_language_is_english(monkeypatch):
+    monkeypatch.delenv("ASTE_LANG", raising=False)
+    rules = load_rules()
+    assert rules.language == "en"
+    assert rules.core_rules[0] == "One word, one meaning."
+
+
+def test_env_selects_language(monkeypatch):
+    monkeypatch.setenv("ASTE_LANG", "en")
+    assert load_rules().language == "en"
+
+
+def test_env_override_rules_root(tmp_path, monkeypatch):
+    source = Path(__file__).resolve().parents[1] / "rules" / "de"
+    shutil.copytree(source, tmp_path / "xx")
+    (tmp_path / "xx" / "core.md").write_text("1. Nur ein Test.\n", encoding="utf-8")
+    monkeypatch.setenv("ASTE_RULES_DIR", str(tmp_path))
+    monkeypatch.setenv("ASTE_LANG", "xx")
+    assert load_rules().core_rules == ["Nur ein Test."]

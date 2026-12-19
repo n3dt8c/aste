@@ -13,13 +13,17 @@ NAME = "Füllwörter"
 
 
 def check(text: str) -> list[Finding]:
-    fillers = load_rules().fillers
-    pattern = re.compile(r"\b(?:" + "|".join(re.escape(word) for word in fillers) + r")\b", re.IGNORECASE)
+    rules = load_rules()
+    pattern = re.compile(
+        r"\b(?:" + "|".join(re.escape(word) for word in rules.fillers) + r")\b", re.IGNORECASE
+    )
     clean = strip_code(text)
     findings = []
     for match in pattern.finditer(clean):
         line, column = line_col(clean, match.start())
         findings.append(
-            Finding(RULE_ID, f"Füllwort '{match.group(0)}'. Streichen.", line, column, "hinweis")
+            Finding(
+                RULE_ID, rules.messages["filler"].format(word=match.group(0)), line, column, "hinweis"
+            )
         )
     return findings

@@ -58,3 +58,10 @@ def test_check_undecodable_file_exits_two(tmp_path, capsys):
     path.write_bytes(b"\xff\xfe\x00")
     assert main(["check", str(path)]) == 2
     assert "nicht lesbar" in capsys.readouterr().err
+
+
+def test_lang_flag_selects_profile(tmp_path):
+    path = tmp_path / "a.md"
+    path.write_text("Das ist eigentlich klar.", encoding="utf-8")
+    assert main(["--lang", "en", "check", str(path)]) == 0
+    assert main(["--lang", "de", "check", str(path)]) == 1

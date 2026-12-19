@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import os
 import sys
 from pathlib import Path
 
@@ -11,7 +12,7 @@ from aste.checks import CHECKS, run_checks
 from aste.lib.findings import format_json, format_text
 from aste.mode import install, render_mode_block
 from aste.rules import load_rules
-from aste.texts import DEMO_TEXT, SKILL_PREFIX
+from aste.texts import SKILL_PREFIX
 
 
 def _build_parser() -> argparse.ArgumentParser:
@@ -20,6 +21,10 @@ def _build_parser() -> argparse.ArgumentParser:
         description="ASTE-100 - Vereinfachte Technische Sprache für Agenten.",
     )
     parser.add_argument("--version", action="version", version=f"aste {__version__}")
+    parser.add_argument(
+        "--lang",
+        help="Sprachprofil, z. B. de oder en (Default: en oder ASTE_LANG)",
+    )
     sub = parser.add_subparsers(dest="command")
 
     p_check = sub.add_parser("check", help="Text prüfen")
@@ -42,27 +47,28 @@ def _build_parser() -> argparse.ArgumentParser:
 
 def _read_source(path: str | None) -> tuple[str, str] | None:
     """Liefert (Quellname, Text). Ohne Eingabe wird die Demo erzeugt."""
+    rules = load_rules()
     if path == "-":
         return "<stdin>", sys.stdin.read()
     if path:
         target = Path(path)
         if not target.is_file():
-            print(f"Fehler: Datei nicht gefunden: {path}", file=sys.stderr)
+            print(rules.messages["file_not_found"].format(path=path), file=sys.stderr)
             return None
         try:
             return path, target.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError):
-            print(f"Fehler: Datei nicht lesbar: {path}", file=sys.stderr)
+            print(rules.messages["file_unreadable"].format(path=path), file=sys.stderr)
             return None
     if not sys.stdin.isatty():
         return "<stdin>", sys.stdin.read()
     demo = Path("aste-demo.md")
     try:
         if not demo.exists():
-            demo.write_text(DEMO_TEXT, encoding="utf-8")
+            demo.write_text(rules.demo, encoding="utf-8")
         return str(demo), demo.read_text(encoding="utf-8")
     except OSError:
-        print(f"Fehler: Demo-Datei nicht schreibbar: {demo}", file=sys.stderr)
+        print(rules.messages["demo_unwritable"].format(path=demo), file=sys.stderr)
         return None
 
 
@@ -87,7 +93,11 @@ def _cmd_score(args: argparse.Namespace) -> int:
     }
     passed = len(CHECKS) - len(failing)
     percent = round(passed / len(CHECKS) * 100)
-    print(f"{passed} von {len(CHECKS)} Prüfungen bestanden ({percent} %).")
+    print(
+        load_rules()
+        .messages["score"]
+        .format(passed=passed, total=len(CHECKS), percent=percent)
+    )
     return 0
 
 
@@ -98,16 +108,28 @@ def _cmd_rules() -> int:
 
 
 def _cmd_glossary(word: str | None) -> int:
-    glossary = load_rules().glossary
+    rules = load_rules()
+    glossary = rules.glossary
     if word:
         meaning = glossary.get(word)
         if meaning is None:
-            print(f"Nicht im Glossar: {word}")
+            print(rules.messages["glossary_unknown"].format(word=word))
             return 1
         print(f"{word}: {meaning}")
         return 0
     for entry, meaning in glossary.items():
         print(f"- {entry}: {meaning}")
+    return 0
+
+
+def _cmd_mode(args: argparse.Namespace) -> int:
+    block = render_mode_block()
+    if args.skill:
+        install(Path("skills/aste/SKILL.md"), block, prefix=SKILL_PREFIX)
+    elif args.install:
+        install(Path("AGENTS.md"), block)
+    else:
+        print(block)
     return 0
 
 
@@ -117,6 +139,8 @@ def main(argv: list[str] | None = None) -> int:
         args = parser.parse_args(argv)
     except SystemExit as exc:  # --version and --help exit through argparse
         return int(exc.code or 0)
+    if args.lang:
+        os.environ["ASTE_LANG"] = args.lang
     if args.command is None:
         parser.print_help()
         return 0
@@ -130,15 +154,4 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_glossary(args.word)
     if args.command == "mode":
         return _cmd_mode(args)
-    return 0
-
-
-def _cmd_mode(args: argparse.Namespace) -> int:
-    block = render_mode_block()
-    if args.skill:
-        install(Path("skills/aste/SKILL.md"), block, prefix=SKILL_PREFIX)
-    elif args.install:
-        install(Path("AGENTS.md"), block)
-    else:
-        print(block)
     return 0

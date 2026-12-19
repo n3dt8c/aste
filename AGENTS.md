@@ -22,8 +22,8 @@ uv run aste --version
 - `src/aste/lib/findings.py` - Befundmodell, Text- und JSON-Ausgabe
 - `src/aste/mode.py` - Kern-Block rendern und marker-basiert installieren
 - `src/aste/rules.py` - Loader für `rules/` (Glossar, Füllwörter, Synonyme, Limits, Kern-Regeln)
-- `src/aste/texts.py` - feste Texte (Demo, Skill-Prefix)
-- `rules/` - die Regel-Daten: `core.md`, `checks.json`, `glossary.json`
+- `src/aste/texts.py` - feste Texte (Skill-Prefix)
+- `rules/<lang>/` - Sprachprofile (`de`, `en`): `core.md`, `checks.json`, `glossary.json`, `messages.json`, `demo.md`
 - `tests/` - pytest, eine Datei pro Modul
 - `skills/aste/` - `SKILL.md` und `references/ASTE-100.md`
 - `docs/superpowers/` - Design und Plan
@@ -36,6 +36,7 @@ uv run aste --version
 4. `mode --install` ist idempotent. Marker werden nie von Hand editiert.
 5. Checks sind Heuristiken, keine Fakten. Severity `hinweis` für Vermutungen.
 6. Deutsch ist die Ausgabesprache.
+7. Sprache kommt aus `rules/<lang>/`. Default ist `en`. `ASTE_LANG` übersteuert.
 
 ## Konventionen
 

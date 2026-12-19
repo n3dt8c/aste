@@ -1,6 +1,6 @@
 [project]
 name = "aste"
-version = "0.1.0"
+version = "0.2.0"
 description = "ASTE-100 - Vereinfachte Technische Sprache für Agenten: Prüfer und Modus"
 requires-python = ">=3.11"
 readme = "README.md"

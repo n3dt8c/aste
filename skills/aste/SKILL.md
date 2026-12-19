@@ -48,6 +48,8 @@ aste glossary wort      # Bedeutung nachschlagen
 
 Ohne CLI: Lies den Kern oben und wende die Regeln selbst an.
 
+`aste --lang de ...` wählt das deutsche Profil. Default ist `en`.
+
 ## Schreiben
 
 - Sätze kurz halten.

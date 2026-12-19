@@ -6,6 +6,8 @@ import json
 from dataclasses import asdict, dataclass
 from typing import Literal
 
+from aste.rules import load_rules
+
 Severity = Literal["fehler", "hinweis"]
 
 
@@ -25,10 +27,15 @@ def _sorted(findings: list[Finding]) -> list[Finding]:
 
 
 def format_text(findings: list[Finding], source: str) -> str:
+    messages = load_rules().messages
     if not findings:
-        return "Keine Befunde. Alle Prüfungen bestanden."
+        return messages["clean"]
     lines = [f"{source}:{f.line}:{f.column}  [{f.rule_id}]  {f.message}" for f in _sorted(findings)]
-    count = "1 Befund." if len(findings) == 1 else f"{len(findings)} Befunde."
+    count = (
+        messages["count_one"]
+        if len(findings) == 1
+        else messages["count_many"].format(n=len(findings))
+    )
     return "\n".join([*lines, count])
 
 

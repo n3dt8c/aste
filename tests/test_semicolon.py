@@ -28,3 +28,10 @@ def test_fenced_block_keeps_line_numbers():
 def test_run_checks_sorts_by_position():
     findings = run_checks("A; B; C")
     assert [f.column for f in findings] == [2, 5]
+
+
+def test_message_follows_profile(monkeypatch):
+    monkeypatch.setenv("ASTE_LANG", "en")
+    findings = check("A; B")
+    assert findings
+    assert "Avoid the semicolon" in findings[0].message

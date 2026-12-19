@@ -1,5 +1,14 @@
 {
   "max_words": 20,
+  "abbreviations": ["z. B.", "z.B.", "d. h.", "d.h.", "u. a.", "u.a.", "usw.", "ca.", "Nr.", "Abs.", "Art.", "vgl.", "bzw.", "inkl.", "Dr.", "Prof.", "min.", "max.", "ff."],
+  "passive_auxiliaries": ["wird", "werden", "wurde", "wurden"],
+  "passive_participle": "\\w{6,}(?:t|en)",
+  "nominal_suffixes": ["ung", "nahme"],
+  "nominal_whitelist": ["Warnung", "Meinung", "Wohnung", "Zeitung", "Ordnung", "Bedingung", "Umgebung"],
+  "contraction_pattern": "\\w+['’]\\w+",
+  "aux1": "(?:habe|haben|hat|hatte|hätte|wird|werden|wurde|wurden|würde|kann|können|könnte|muss|müssen|müsste|soll|sollen|sollte|darf|dürfen|will|wollen)",
+  "aux2": "(?:werden|worden|können|müssen|sollen|haben|sein|würde|könnte|hätte)",
+  "vague_skip_before": ["wie"],
   "fillers": [
     "eigentlich",
     "halt",

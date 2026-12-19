@@ -96,6 +96,30 @@ Der Kern hat zehn Regeln.
 Die volle Version hat 53 STE-Regeln, davon 52 übernommene, und zehn KI-Regeln.
 Die Details stehen in [skills/aste/references/ASTE-100.md](skills/aste/references/ASTE-100.md).
 
+## 🌍 Sprachen
+
+Das Werkzeug bringt zwei Profile mit: `en` (Englisch) und `de` (Deutsch).
+Default ist `en`.
+Für deutschen Text gilt `ASTE_LANG=de` oder `--lang de`:
+
+```bash
+ASTE_LANG=de uv run aste check README.md
+uv run aste --lang de check README.md
+```
+
+Ein eigenes Profil ist ein Ordner unter `rules/`:
+
+```
+rules/xx/
+├── core.md
+├── checks.json
+├── glossary.json
+├── messages.json
+└── demo.md
+```
+
+Dann `ASTE_LANG=xx`.
+
 ## ⚙️ Regeln anpassen
 
 Die Regel-Daten liegen in `rules/`:
@@ -120,7 +144,7 @@ uv run aste mode --skill
 
 ```bash
 uv run pytest
-uv run aste check README.md   # Selbsttest
+ASTE_LANG=de uv run aste check README.md   # Selbsttest
 ```
 
 ## 📌 Status

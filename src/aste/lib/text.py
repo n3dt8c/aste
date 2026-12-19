@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import re
+from collections.abc import Iterable
 from dataclasses import dataclass
 
 _FENCED = re.compile(r"```.*?(?:```|\Z)", re.S)
@@ -12,28 +13,6 @@ _LINK_TARGET = re.compile(r"\]\([^)]*\)")
 _HTML_TAG = re.compile(r"<[^>\n]+>")
 _HEADING = re.compile(r"(?m)^#{1,6}\s+")
 _BULLET = re.compile(r"(?m)^\s*[-*+]\s+")
-
-_ABBREVIATIONS = (
-    "z. B.",
-    "z.B.",
-    "d. h.",
-    "d.h.",
-    "u. a.",
-    "u.a.",
-    "usw.",
-    "ca.",
-    "Nr.",
-    "Abs.",
-    "Art.",
-    "vgl.",
-    "bzw.",
-    "inkl.",
-    "Dr.",
-    "Prof.",
-    "min.",
-    "max.",
-    "ff.",
-)
 
 
 @dataclass(frozen=True)
@@ -68,11 +47,11 @@ def strip_markup(text: str) -> str:
     return text
 
 
-def split_sentences(text: str) -> list[Sentence]:
-    """Teilt Text an Satzzeichen. Abkürzungen wie "z. B." teilen nicht."""
+def split_sentences(text: str, abbreviations: Iterable[str] = ()) -> list[Sentence]:
+    """Teilt Text an Satzzeichen. Übergebene Abkürzungen wie "z. B." teilen nicht."""
 
     protected = text
-    for abbreviation in _ABBREVIATIONS:
+    for abbreviation in abbreviations:
         protected = re.sub(
             re.escape(abbreviation),
             abbreviation.replace(".", "\x00"),

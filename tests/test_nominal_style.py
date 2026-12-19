@@ -9,3 +9,8 @@ def test_flags_nominalization():
 
 def test_whitelisted_word_is_accepted():
     assert check("Die Warnung war klar.") == []
+
+
+def test_english_nominalization(monkeypatch):
+    monkeypatch.setenv("ASTE_LANG", "en")
+    assert len(check("The optimization runs.")) == 1
