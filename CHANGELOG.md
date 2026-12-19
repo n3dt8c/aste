@@ -8,4 +8,6 @@
 - Regel-Daten liegen in `rules/` (`core.md`, `checks.json`, `glossary.json`). Der Code enthält nur Mechanismen.
 - Fix: `mode --install` verweigert unvollständige Marker und verliert keine Inhalte.
 - Fix: Nicht-UTF-8-Dateien melden einen Fehler und Exit 2 statt Traceback.
+- README überarbeitet: Badges, Inhaltsverzeichnis, Abschnitte wie bei skyplug.
+- Der Satzlängen-Check ignoriert Markdown-Struktur (Badges, Link-Ziele, HTML, Überschriften).
 - Lizenz: AGPL-3.0.

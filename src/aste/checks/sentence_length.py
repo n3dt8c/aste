@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from aste.lib.findings import Finding
-from aste.lib.text import count_words, line_col, split_sentences, strip_code
+from aste.lib.text import count_words, line_col, split_sentences, strip_code, strip_markup
 from aste.rules import load_rules
 
 RULE_ID = "A5.1"
@@ -12,7 +12,7 @@ NAME = "Satzlänge"
 
 def check(text: str) -> list[Finding]:
     max_words = load_rules().max_words
-    clean = strip_code(text)
+    clean = strip_markup(strip_code(text))
     findings = []
     for sentence in split_sentences(clean):
         words = count_words(sentence.text)

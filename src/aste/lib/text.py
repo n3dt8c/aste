@@ -7,6 +7,11 @@ from dataclasses import dataclass
 
 _FENCED = re.compile(r"```.*?(?:```|\Z)", re.S)
 _INLINE = re.compile(r"`[^`\n]*`")
+_BADGE = re.compile(r"\[!\[[^\]]*\]\([^)\s]*\)\]\([^)\s]*\)")
+_LINK_TARGET = re.compile(r"\]\([^)]*\)")
+_HTML_TAG = re.compile(r"<[^>\n]+>")
+_HEADING = re.compile(r"(?m)^#{1,6}\s+")
+_BULLET = re.compile(r"(?m)^\s*[-*+]\s+")
 
 _ABBREVIATIONS = (
     "z. B.",
@@ -47,6 +52,20 @@ def strip_code(text: str) -> str:
         return re.sub(r"[^\n]", " ", match.group(0))
 
     return _INLINE.sub(blank, _FENCED.sub(blank, text))
+
+
+def strip_markup(text: str) -> str:
+    """Entfernt Markdown-Struktur, die kein Prosatext ist. Länge bleibt erhalten."""
+
+    def blank(match: re.Match[str]) -> str:
+        return re.sub(r"[^\n]", " ", match.group(0))
+
+    text = _BADGE.sub(blank, text)
+    text = _LINK_TARGET.sub(blank, text)
+    text = _HTML_TAG.sub(blank, text)
+    text = _HEADING.sub(lambda m: ". ".ljust(len(m.group(0))), text)
+    text = _BULLET.sub(blank, text)
+    return text
 
 
 def split_sentences(text: str) -> list[Sentence]:

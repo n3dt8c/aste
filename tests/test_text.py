@@ -1,4 +1,4 @@
-from aste.lib.text import count_words, line_col, split_sentences, strip_code
+from aste.lib.text import count_words, line_col, split_sentences, strip_code, strip_markup
 
 
 def test_strip_code_blanks_fenced_block_but_keeps_lines():
@@ -28,3 +28,29 @@ def test_count_words():
 
 def test_line_col():
     assert line_col("ab\ncd", 3) == (2, 1)
+
+
+def test_strip_markup_removes_badges():
+    badge = "[![Status: alpha](https://img.shields.io/badge/status-x.svg)](#status)"
+    assert "shields.io" not in strip_markup(badge)
+
+
+def test_strip_markup_keeps_link_text():
+    result = strip_markup("Siehe [den Plan](https://example.com/plan.md).")
+    assert "den Plan" in result
+    assert "example.com" not in result
+
+
+def test_strip_markup_removes_html_tags():
+    assert "<div" not in strip_markup('<div align="center">Text</div>')
+
+
+def test_strip_markup_removes_heading_and_bullet_marks():
+    result = strip_markup("## Titel\n- Punkt")
+    assert "#" not in result
+    assert "-" not in result
+
+
+def test_strip_markup_keeps_length():
+    text = "## Titel\n- [Link](https://x.y)"
+    assert len(strip_markup(text)) == len(text)
