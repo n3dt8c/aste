@@ -5,7 +5,7 @@ from __future__ import annotations
 from collections.abc import Callable
 from dataclasses import dataclass
 
-from aste.checks import semicolon
+from aste.checks import contractions, semicolon, sentence_length
 from aste.lib.findings import Finding
 
 
@@ -20,6 +20,8 @@ class Check:
 
 CHECKS: list[Check] = [
     Check(semicolon.RULE_ID, semicolon.NAME, semicolon.check),
+    Check(sentence_length.RULE_ID, sentence_length.NAME, sentence_length.check),
+    Check(contractions.RULE_ID, contractions.NAME, contractions.check),
 ]
 
 
