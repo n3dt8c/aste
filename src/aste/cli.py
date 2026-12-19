@@ -102,8 +102,10 @@ def _cmd_score(args: argparse.Namespace) -> int:
 
 
 def _cmd_rules() -> int:
+    messages = load_rules().messages
     for check in CHECKS:
-        print(f"{check.rule_id:<6} {check.name}")
+        name = messages.get(f"name_{check.rule_id}", check.name)
+        print(f"{check.rule_id:<6} {name}")
     return 0
 
 

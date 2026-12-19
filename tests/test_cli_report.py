@@ -27,3 +27,9 @@ def test_glossary_lookup(capsys):
 
 def test_glossary_unknown_word_exits_one(capsys):
     assert main(["glossary", "gibtsnicht"]) == 1
+
+
+def test_rules_uses_profile_names(capsys, monkeypatch):
+    monkeypatch.setenv("ASTE_LANG", "en")
+    main(["rules"])
+    assert "Semicolon" in capsys.readouterr().out

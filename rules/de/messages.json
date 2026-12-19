@@ -16,5 +16,14 @@
   "demo_unwritable": "Fehler: Demo-Datei nicht schreibbar: {path}",
   "score": "{passed} von {total} Prüfungen bestanden ({percent} %).",
   "glossary_unknown": "Nicht im Glossar: {word}",
-  "markers_broken": "Fehler: unvollständige ASTE-Marker in {path}. Nichts geändert."
+  "markers_broken": "Fehler: unvollständige ASTE-Marker in {path}. Nichts geändert.",
+  "name_A8.1": "Semikolon",
+  "name_A5.1": "Satzlänge",
+  "name_A4.2": "Kontraktionen",
+  "name_A1.13": "Nominalstil",
+  "name_A3.6": "Passiv",
+  "name_A3.4": "Hilfsverb-Ketten",
+  "name_K6": "Füllwörter",
+  "name_K9": "Vage Mengen",
+  "name_A1.3": "Glossar-Synonyme"
 }

@@ -16,5 +16,14 @@
   "demo_unwritable": "Error: demo file not writable: {path}",
   "score": "{passed} of {total} checks passed ({percent} %).",
   "glossary_unknown": "Not in glossary: {word}",
-  "markers_broken": "Error: incomplete ASTE markers in {path}. Nothing changed."
+  "markers_broken": "Error: incomplete ASTE markers in {path}. Nothing changed.",
+  "name_A8.1": "Semicolon",
+  "name_A5.1": "Sentence length",
+  "name_A4.2": "Contractions",
+  "name_A1.13": "Nominal style",
+  "name_A3.6": "Passive voice",
+  "name_A3.4": "Auxiliary chains",
+  "name_K6": "Filler words",
+  "name_K9": "Vague quantities",
+  "name_A1.3": "Glossary synonyms"
 }
