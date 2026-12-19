@@ -5,3 +5,7 @@
 - Erstes Gerüst: CLI mit `check`, `score`, `rules`, `glossary`, `mode`.
 - Neun mechanische Checks nach ASTE-100.
 - Skill und Kern-Regelsatz (10 Regeln).
+- Regel-Daten liegen in `rules/` (`core.md`, `checks.json`, `glossary.json`). Der Code enthält nur Mechanismen.
+- Fix: `mode --install` verweigert unvollständige Marker und verliert keine Inhalte.
+- Fix: Nicht-UTF-8-Dateien melden einen Fehler und Exit 2 statt Traceback.
+- Lizenz: AGPL-3.0.
