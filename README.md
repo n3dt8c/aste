@@ -50,13 +50,23 @@ Der Standard hat zwei Ebenen:
 
 ## ❓ Warum?
 
+Zwei Dinge fielen bei der Arbeit auf.
+
+**Deutsch ist schwer**. Komposita sind ein Grund: „Flugzeugwartungshandbuch" ist ein Wort mit vier Teilen. Leser müssen es erst in seine Teile zerlegen. Dazu kommen Fälle, Nominalstil und lange verschachtelte Sätze.
+
+**Englisch ist verbreiteter, aber nicht eindeutiger**. Englisch hat eigene Fallen: Synonyme, -ing-Formen, Partikelverben. Ein Beispiel: „clear" hat mehr als einen Sinn. „give off" ist ein Partikelverb. Deshalb entstand STE überhaupt: erst für Wartungshandbücher der Luftfahrt, für Leser, die kein Muttersprachler waren. Ein missverstandener Satz kostet Geld oder gefährdet Menschen.
+
+Die Antwort ist überall gleich: kurze Sätze, ein Sinn pro Wort, ein Name pro Sache, aktiv statt Passiv.
+
+ASTE-100 übernimmt diese Idee und macht sie sprachneutral:
+
+- Ein Profil für Deutsch.
+- Ein Profil für Englisch.
+- Jede weitere Sprache als eigener Ordner.
+
 Agenten schreiben viel Text.
 Unklarer Text kostet Zeit und führt zu Fehlern.
-Ein fester Standard löst das:
-
-- Ein Wort hat einen Sinn.
-- Eine Sache hat einen Namen.
-- Ein Satz enthält genau einen Schritt.
+Ein fester Standard löst das.
 
 ## ✨ Features
 
@@ -99,6 +109,8 @@ Die Details stehen in [skills/aste/references/ASTE-100.md](skills/aste/reference
 ## 🌍 Sprachen
 
 Das Werkzeug bringt zwei Profile mit: `en` (Englisch) und `de` (Deutsch).
+Englisch ist die Weltsprache.
+Die meisten KI-Modelle arbeiten auf Englisch am besten.
 Default ist `en`.
 Für deutschen Text gilt `ASTE_LANG=de` oder `--lang de`:
 
