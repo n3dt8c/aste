@@ -9,7 +9,7 @@ from aste.lib.text import line_col, strip_code
 
 RULE_ID = "A4.2"
 NAME = "Kontraktionen"
-PATTERN = re.compile(r"\w['’]\w")
+PATTERN = re.compile(r"\w+['’]\w+")
 
 
 def check(text: str) -> list[Finding]:
